@@ -2,7 +2,9 @@
  * Brand marks.
  * HAIM8 is the company brand and keeps the HAIM8 wordmark.
  * The Lighthouse product and Lighthouse Academy by HAIM8 use the Split Beacon
- * lockup. Swap a file here; <Logo /> is the only place the marks are rendered.
+ * lockup. <Logo /> is the only place the marks are rendered.
+ * Light lockup: logo-full.svg. Dark lockup: logo-full-reversed.svg.
+ * Academy uses that same main lockup until a separate Academy lockup arrives.
  * Do not redraw or recolour the Split Beacon vectors.
  */
 export const BRAND = {

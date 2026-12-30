@@ -1,10 +1,10 @@
 import { LOGO } from '@/brand/config';
-import lightLockup from '@/assets/brand/split-beacon/option-1-light.svg';
-import navyLockup from '@/assets/brand/split-beacon/option-1-navy.svg';
-import whiteLockup from '@/assets/brand/split-beacon/option-1-mono-white.svg';
-import lightSymbol from '@/assets/brand/split-beacon/option-1-symbol-light.svg';
-import navySymbol from '@/assets/brand/split-beacon/option-1-symbol-navy.svg';
-import whiteSymbol from '@/assets/brand/split-beacon/option-1-symbol-mono-white.svg';
+import lightLockup from '@/assets/brand/split-beacon/logo-full.svg';
+import navyLockup from '@/assets/brand/split-beacon/logo-full-reversed.svg';
+import whiteLockup from '@/assets/brand/split-beacon/lighthouse-horizontal-mono-white.svg';
+import lightSymbol from '@/assets/brand/split-beacon/lighthouse-symbol-light.svg';
+import navySymbol from '@/assets/brand/split-beacon/lighthouse-symbol-navy.svg';
+import whiteSymbol from '@/assets/brand/split-beacon/lighthouse-symbol-mono-white.svg';
 
 export type LogoBrand = 'company' | 'lighthouse' | 'academy';
 export type LogoTone = 'light' | 'navy' | 'mono-white';
@@ -17,7 +17,7 @@ interface LogoProps {
    * lighthouse / academy — Split Beacon lockup.
    */
   brand?: LogoBrand;
-  /** light backgrounds use option-1-light. Dark backgrounds use navy or mono-white. */
+  /** Light backgrounds use logo-full. Dark backgrounds use the reversed lockup, or mono-white. */
   tone?: LogoTone;
   /** Use on navy panels. Maps to the navy Split Beacon, or the light-on-dark company wordmark. */
   onDark?: boolean;
