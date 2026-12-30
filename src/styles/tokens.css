@@ -1,0 +1,288 @@
+/* Lighthouse by HAIM8 — design tokens ("The Workshop", light-led HAIM8 blue).
+   Ported from the brand web kit (system/tokens.css). Flat colour only:
+   no purple, no glow, no gradient, no sparkle. */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../assets/fonts/BricolageGrotesque-Variable.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('../assets/fonts/PublicSans-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Public Sans';
+  src: url('../assets/fonts/PublicSans-Italic-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('../assets/fonts/MartianMono-Variable.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Grounds */
+  --lh-paper-white: #FFFFFF;
+  --lh-paper-mist: #F8F9FB;
+  --lh-warm-tint: #F5F4F0;
+
+  /* Inks */
+  --lh-navy: #0A1628;          /* primary ink on light; small panels only */
+  --lh-ink-body: #243044;      /* 13.28:1 on white */
+  --lh-ink-muted: #48566A;     /* 7.46:1 on white */
+  --lh-ink-on-navy: #FFFFFF;
+  --lh-ink-muted-on-navy: #C8D6E6;
+  --lh-ink-on-blue: #000000;   /* 5.21:1 on #0080E4 */
+
+  /* Accents */
+  --lh-blue: #0080E4;          /* flat fields, drawn mark-up strokes */
+  --lh-blue-text: #0066B8;     /* WCAG AA small/body blue text */
+  --lh-sky: #3AA9FF;           /* accent text on navy panels only */
+
+  /* Rules */
+  --lh-rule-strong: #0A1628;
+  --lh-rule-hair: #D5DBE3;
+  --lh-rule-warm: #DDDAD0;
+
+  /* Type */
+  --lh-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --lh-font-body: 'Public Sans', system-ui, sans-serif;
+  --lh-font-mono: 'Martian Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --lh-track-display-condensed: 0em;
+  --lh-track-display-sentence: -0.008em;
+  --lh-track-editorial: -0.01em;
+
+  /* Motion — physical making & stamping */
+  --lh-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --lh-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --lh-ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --lh-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --lh-dur-press: 120ms;
+  --lh-dur-stamp: 240ms;
+  --lh-dur-sheet: 340ms;
+  --lh-dur-stroke: 520ms;
+
+  /* Swappable slots */
+  --lh-logo-height: 22px;
+  --lh-icon-size: 24px;
+}
+
+/* Display typography scale — Bricolage Grotesque variable axes */
+.lh-display-giant {
+  font-family: var(--lh-font-display);
+  font-variation-settings: "wdth" 76, "opsz" 96, "wght" 800;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: var(--lh-track-display-condensed);
+  text-transform: uppercase;
+  color: var(--lh-navy);
+}
+.lh-display-tight {
+  font-family: var(--lh-font-display);
+  font-variation-settings: "wdth" 82, "opsz" 72, "wght" 700;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: var(--lh-track-display-sentence);
+  color: var(--lh-navy);
+}
+.lh-display-editorial {
+  font-family: var(--lh-font-display);
+  font-variation-settings: "wdth" 96, "opsz" 60, "wght" 500;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: var(--lh-track-editorial);
+  color: var(--lh-navy);
+}
+.lh-display-sub {
+  font-family: var(--lh-font-display);
+  font-variation-settings: "wdth" 90, "opsz" 40, "wght" 700;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: var(--lh-track-display-sentence);
+  color: var(--lh-navy);
+}
+
+/* Editorial running label — Public Sans, never decorative mono */
+.lh-kicker {
+  font-family: var(--lh-font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--lh-ink-muted);
+}
+.lh-kicker--blue { color: var(--lh-blue-text); }
+
+/* Real data mono — filenames, timestamps, IDs, measurements only */
+.lh-data {
+  font-family: var(--lh-font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--lh-navy);
+}
+
+/* Working mark-up annotation (italic, WCAG AA blue) */
+.lh-margin-note {
+  font-family: var(--lh-font-body);
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.48;
+  font-weight: 600;
+  color: var(--lh-blue-text);
+}
+
+/* Example badge */
+.lh-example-tag {
+  display: inline-block;
+  font-family: var(--lh-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lh-ink-muted);
+  border: 1px solid var(--lh-rule-hair);
+  background: var(--lh-paper-white);
+  padding: 2px 8px;
+  line-height: 1.5;
+}
+
+/* Struck-through old rule (blue pen) */
+.lh-struck {
+  text-decoration: line-through;
+  text-decoration-color: var(--lh-blue);
+  text-decoration-thickness: 2.5px;
+  color: var(--lh-ink-muted);
+}
+
+/* Drawn phrase underline wrapper */
+.lh-drawn {
+  display: inline-block;
+  position: relative;
+  font-weight: 700;
+  color: var(--lh-navy);
+  padding-bottom: 6px;
+}
+.lh-drawn > svg {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0;
+  width: calc(100% + 4px);
+  height: 8px;
+  overflow: visible;
+  pointer-events: none;
+}
+.lh-drawn > svg path {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: lh-draw var(--lh-dur-stroke) var(--lh-ease-out) 200ms forwards;
+}
+@keyframes lh-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Tactile button press physics */
+.lh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--lh-font-body);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  padding: 13px 24px;
+  border: 1.5px solid var(--lh-navy);
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--lh-dur-press) var(--lh-ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+.lh-btn--sm { padding: 10px 18px; font-size: 14px; }
+.lh-btn:active:not(:disabled) { transform: scale(0.97); }
+.lh-btn:focus-visible { outline: 2.5px solid var(--lh-blue-text); outline-offset: 2px; }
+.lh-btn:disabled, .lh-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.lh-btn-primary { background: var(--lh-navy); color: var(--lh-paper-white); }
+.lh-btn-blue { background: var(--lh-blue); color: var(--lh-ink-on-blue); border-color: var(--lh-navy); }
+.lh-btn-secondary { background: var(--lh-paper-white); color: var(--lh-navy); }
+.lh-btn-on-blue { background: transparent; color: #000000; border-color: #000000; }
+.lh-btn-on-navy { background: transparent; color: var(--lh-paper-white); border-color: var(--lh-paper-white); }
+
+@media (hover: hover) and (pointer: fine) {
+  .lh-btn-primary:hover:not(:disabled) { background: #142540; }
+  .lh-btn-blue:hover:not(:disabled) { background: #1990EC; }
+  .lh-btn-secondary:hover:not(:disabled) { background: var(--lh-paper-mist); }
+  .lh-btn-on-blue:hover:not(:disabled) { background: #000000; color: var(--lh-blue); }
+  .lh-btn-on-navy:hover:not(:disabled) { background: var(--lh-paper-white); color: var(--lh-navy); }
+}
+
+/* Text links */
+.lh-link {
+  color: var(--lh-blue-text);
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+.lh-link:hover { text-decoration: underline; text-decoration-thickness: 1.5px; }
+.lh-link:focus-visible { outline: 2.5px solid var(--lh-blue-text); outline-offset: 3px; }
+
+/* Focus ring for any interactive element */
+.lh-focus:focus-visible { outline: 2.5px solid var(--lh-blue-text); outline-offset: 3px; }
+
+/* Form controls — crisp paper geometry */
+.lh-field {
+  font-family: var(--lh-font-body);
+  font-size: 15px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--lh-navy);
+  border-radius: 0;
+  background: var(--lh-paper-white);
+  color: var(--lh-navy);
+}
+.lh-field::placeholder { color: var(--lh-ink-muted); opacity: 1; }
+.lh-field:focus-visible { outline: 2.5px solid var(--lh-blue-text); outline-offset: 2px; }
+
+/* Accessible disclosure (field notes) */
+.lh-details > summary { list-style: none; cursor: pointer; }
+.lh-details > summary::-webkit-details-marker { display: none; }
+.lh-details > summary:focus-visible { outline: 2.5px solid var(--lh-blue-text); outline-offset: 4px; }
+.lh-details[open] .lh-toggle-closed { display: none; }
+.lh-details:not([open]) .lh-toggle-open { display: none; }
+
+/* Navy small panel — sky accent text only here */
+.lh-navy-panel {
+  background: var(--lh-navy);
+  color: var(--lh-ink-on-navy);
+}
+.lh-navy-panel .lh-kicker { color: var(--lh-sky); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lh-btn:active { transform: none; }
+  .lh-drawn > svg path { stroke-dashoffset: 0; animation: none; }
+}

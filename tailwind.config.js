@@ -4,7 +4,25 @@ module.exports = {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        body: ['"Public Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"Martian Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
       colors: {
+        // Lighthouse by HAIM8 palette (flat only)
+        paper: "#FFFFFF",
+        mist: "#F8F9FB",
+        warm: "#F5F4F0",
+        navy: "#0A1628",
+        ink: "#243044",
+        "ink-muted": "#48566A",
+        "ink-on-navy-muted": "#C8D6E6",
+        "lh-blue": "#0080E4",
+        "blue-text": "#0066B8",
+        sky: "#3AA9FF",
+        "rule-hair": "#D5DBE3",
+        "rule-warm": "#DDDAD0",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -58,6 +76,13 @@ module.exports = {
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+      maxWidth: {
+        site: "1320px",
+      },
+      transitionTimingFunction: {
+        "lh-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "lh-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
       },
       keyframes: {
         "accordion-down": {
