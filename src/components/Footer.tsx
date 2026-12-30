@@ -1,123 +1,80 @@
-import { motion } from 'framer-motion';
-import { Mail, Linkedin, Twitter } from 'lucide-react';
 import type { PageType } from '../App';
+import { BRAND } from '../brand/config';
+import { Logo } from './lh/Logo';
 
 interface FooterProps {
   onNavigate: (page: PageType) => void;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
-  const footerLinks = {
-    solutions: [
-      { label: 'AI Concierge', page: 'ai-concierge' as PageType },
-      { label: 'GTM Engine', page: 'gtm-engine' as PageType },
-      { label: 'Process Automation', page: 'bpa' as PageType },
+const columns: { heading: string; links: { label: string; page: PageType }[] }[] = [
+  {
+    heading: 'Solutions',
+    links: [
+      { label: 'AI Concierge', page: 'ai-concierge' },
+      { label: 'GTM Engine', page: 'gtm-engine' },
+      { label: 'Process Automation', page: 'bpa' },
     ],
-    company: [
-      { label: 'About Us', page: 'about' as PageType },
-      { label: 'How It Works', page: 'how-it-works' as PageType },
-      { label: 'Customers', page: 'customers' as PageType },
-      { label: 'Pricing', page: 'pricing' as PageType },
+  },
+  {
+    heading: 'Company',
+    links: [
+      { label: 'About Us', page: 'about' },
+      { label: 'How It Works', page: 'how-it-works' },
+      { label: 'Customers', page: 'customers' },
+      { label: 'Pricing', page: 'pricing' },
     ],
-    support: [
-      { label: 'Contact', page: 'contact' as PageType },
-      { label: 'Documentation', page: 'how-it-works' as PageType },
+  },
+  {
+    heading: 'Support',
+    links: [
+      { label: 'Contact', page: 'contact' },
+      { label: 'Documentation', page: 'how-it-works' },
     ],
-  };
+  },
+];
 
+export function Footer({ onNavigate }: FooterProps) {
   return (
-    <footer className="bg-[#0A0E1A] border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <motion.button
-              onClick={() => onNavigate('home')}
-              className="flex items-center gap-2 mb-6"
-              whileHover={{ scale: 1.05 }}
-            >
-              <span className="text-3xl font-bold">
-                <span className="text-white">H</span>
-                <span className="text-[#0080E4]">AI</span>
-                <span className="text-white">M8</span>
-              </span>
-            </motion.button>
-            <p className="text-white/60 mb-6 max-w-sm" style={{ fontSize: '15px', lineHeight: '24px' }}>
+    <footer className="border-t-[1.5px] border-navy bg-paper">
+      <div className="mx-auto max-w-site px-5 py-14 md:px-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
+          <div>
+            <button type="button" onClick={() => onNavigate('home')} className="lh-focus mb-5 flex items-center" aria-label="HAIM8 home">
+              <Logo brand="company" />
+            </button>
+            <p className="max-w-sm text-[15px] leading-[1.6] text-ink-muted">
               Simplifying AI for everyday business. Deploy intelligent assistants that work 24/7 to grow your business.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="p-2 bg-white/10 rounded-lg text-white/60 hover:text-white hover:bg-white/20 transition-all">
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a href="#" className="p-2 bg-white/10 rounded-lg text-white/60 hover:text-white hover:bg-white/20 transition-all">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" className="p-2 bg-white/10 rounded-lg text-white/60 hover:text-white hover:bg-white/20 transition-all">
-                <Mail className="w-5 h-5" />
-              </a>
+            <p className="mt-5 text-[15px]">
+              <a href={`mailto:${BRAND.enquiryEmail}`} className="lh-link">{BRAND.enquiryEmail}</a>
+            </p>
+          </div>
+
+          {columns.map((col) => (
+            <div key={col.heading}>
+              <h2 className="lh-kicker mb-4">{col.heading}</h2>
+              <ul className="m-0 list-none p-0">
+                {col.links.map((link) => (
+                  <li key={link.label} className="border-t border-rule-hair">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(link.page)}
+                      className="lh-focus block w-full py-2.5 text-left text-[14.5px] font-semibold text-navy hover:text-blue-text"
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          {/* Solutions */}
-          <div>
-            <h4 className="text-white font-semibold mb-4">Solutions</h4>
-            <ul className="space-y-3">
-              {footerLinks.solutions.map((link) => (
-                <li key={link.page}>
-                  <button
-                    onClick={() => onNavigate(link.page)}
-                    className="text-white/60 hover:text-[#0080E4] transition-colors text-sm"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4 className="text-white font-semibold mb-4">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.page}>
-                  <button
-                    onClick={() => onNavigate(link.page)}
-                    className="text-white/60 hover:text-[#0080E4] transition-colors text-sm"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div>
-            <h4 className="text-white font-semibold mb-4">Support</h4>
-            <ul className="space-y-3">
-              {footerLinks.support.map((link) => (
-                <li key={link.page}>
-                  <button
-                    onClick={() => onNavigate(link.page)}
-                    className="text-white/60 hover:text-[#0080E4] transition-colors text-sm"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          ))}
         </div>
 
-        {/* Bottom */}
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/40 text-sm">
-            © 2024 HAIM8. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6 text-sm text-white/40">
-            <button className="hover:text-white transition-colors">Privacy Policy</button>
-            <button className="hover:text-white transition-colors">Terms of Service</button>
+        <div className="mt-12 flex flex-col gap-4 border-t border-rule-hair pt-6 text-[14px] text-ink-muted md:flex-row md:items-center md:justify-between">
+          <p>© {BRAND.copyrightYear} HAIM8. All rights reserved.</p>
+          <div className="flex items-center gap-6">
+            <button type="button" className="lh-focus hover:text-navy">Privacy Policy</button>
+            <button type="button" className="lh-focus hover:text-navy">Terms of Service</button>
           </div>
         </div>
       </div>
