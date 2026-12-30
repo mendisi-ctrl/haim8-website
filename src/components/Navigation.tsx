@@ -80,7 +80,7 @@ export function Navigation({ currentPage, onNavigate }: NavigationProps) {
       </a>
       <nav aria-label="Primary" className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-5 px-5 md:px-12">
         <button type="button" onClick={() => handleNavigate('home')} className="lh-focus flex items-center" aria-label="HAIM8 home">
-          <Logo />
+          <Logo brand="company" />
         </button>
 
         {/* Desktop */}

@@ -40,7 +40,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
           <div>
             <button type="button" onClick={() => onNavigate('home')} className="lh-focus mb-5 flex items-center" aria-label="HAIM8 home">
-              <Logo />
+              <Logo brand="company" />
             </button>
             <p className="max-w-sm text-[15px] leading-[1.6] text-ink-muted">
               Simplifying AI for everyday business. Deploy intelligent assistants that work 24/7 to grow your business.

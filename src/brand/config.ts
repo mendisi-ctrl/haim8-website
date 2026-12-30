@@ -1,7 +1,9 @@
 /**
- * Single swappable brand & contact config.
- * LOGO SWAP: when the new Lighthouse logo is final, set LOGO.imageSrc (and optional
- * imageAlt) here once — <Logo /> renders the image instead of the wordmark everywhere.
+ * Brand marks.
+ * HAIM8 is the company brand and keeps the HAIM8 wordmark.
+ * The Lighthouse product and Lighthouse Academy by HAIM8 use the Split Beacon
+ * lockup. Swap a file here; <Logo /> is the only place the marks are rendered.
+ * Do not redraw or recolour the Split Beacon vectors.
  */
 export const BRAND = {
   siteName: 'HAIM8',
@@ -10,16 +12,18 @@ export const BRAND = {
   phone: '+1 (555) 123-4567',
   location: 'San Francisco, CA',
   copyrightYear: 2024,
+  academyName: 'Lighthouse Academy by HAIM8',
 } as const;
 
-export const LOGO: {
-  /** Path to the final logo asset once approved. Leave null to use the wordmark. */
-  imageSrc: string | null;
-  imageAlt: string;
-  /** Height of the rendered logo in px. */
-  height: number;
-} = {
-  imageSrc: null,
-  imageAlt: 'HAIM8',
-  height: 22,
-};
+export const LOGO = {
+  company: {
+    alt: 'HAIM8',
+    height: 22,
+  },
+  lighthouse: {
+    alt: 'Lighthouse by HAIM8',
+    academyAlt: 'Lighthouse Academy by HAIM8',
+    lockupHeight: 32,
+    symbolSize: 28,
+  },
+} as const;
